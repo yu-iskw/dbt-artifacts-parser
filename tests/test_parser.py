@@ -546,8 +546,8 @@ class TestDbtVersionDoesNotSelectParser:
         )
 
 
-class TestFusionSourcesJsonIsNotSourcesV3:
-    def test_parse_sources_rejects_pascal_case_status(self):
+class TestFusionSourcesV3StatusCompatibility:
+    def test_parse_sources_normalizes_pascal_case_status(self):
         sources_dict = {
             "metadata": {
                 "dbt_schema_version": "https://schemas.getdbt.com/dbt/sources/v3.json",
@@ -575,8 +575,10 @@ class TestFusionSourcesJsonIsNotSourcesV3:
             ],
             "elapsed_time": 0.2,
         }
-        with pytest.raises(ValidationError):
-            parser.parse_sources(sources_dict)
+        sources_obj = parser.parse_sources(sources_dict)
+        assert isinstance(sources_obj, SourcesV3)
+        assert sources_obj.results[0].status.value == "pass"
+        assert sources_dict["results"][0]["status"] == "Pass"
 
 
 class TestFallbackToLatest:
