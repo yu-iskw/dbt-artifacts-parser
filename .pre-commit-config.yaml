@@ -28,20 +28,20 @@ repos:
     hooks:
       - id: actionlint
   - repo: https://github.com/asottile/setup-cfg-fmt
-    rev: v3.2.0
+    rev: v3.3.0
     hooks:
       - id: setup-cfg-fmt
   - repo: https://github.com/pycqa/pylint
-    rev: v4.0.5
+    rev: v4.2.1
     hooks:
       - id: pylint
         exclude: (dbt_artifacts_parser/parsers/)
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.10
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [ --fix ]
