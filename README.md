@@ -64,7 +64,7 @@ dbt v2 are outside this JSON parser compatibility contract.
 
 ## Installation
 
-Requires Python 3.10 or newer. Tested on CPython 3.10, 3.11, 3.12, and 3.13.
+Requires Python 3.11 or newer. Tested on CPython 3.11, 3.12, and 3.13.
 
 ```bash
 pip install -U dbt-artifacts-parser
