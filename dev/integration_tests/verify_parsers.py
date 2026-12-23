@@ -109,8 +109,7 @@ def verify_file(kind: str, version: str, path: Path) -> list[str]:
                 f"  metadata.dbt_schema_version "
                 f"{obj.metadata.dbt_schema_version!r} != {expected!r}"
             )
-    # pylint: disable=broad-exception-caught
-    except Exception:
+    except Exception:  # pylint: disable=broad-exception-caught
         errors.append(f"{path}: generic parse failed:\n{traceback.format_exc()}")
 
     try:
@@ -122,8 +121,7 @@ def verify_file(kind: str, version: str, path: Path) -> list[str]:
                 f"  metadata.dbt_schema_version "
                 f"{obj.metadata.dbt_schema_version!r} != {expected!r}"
             )
-    # pylint: disable=broad-exception-caught
-    except Exception:
+    except Exception:  # pylint: disable=broad-exception-caught
         errors.append(f"{path}: specific parse failed:\n{traceback.format_exc()}")
 
     return errors
